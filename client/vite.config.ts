@@ -4,7 +4,7 @@ import path from 'path';
 
 export default defineConfig(({ mode }) => ({
   plugins: [react()],
-  base: mode === 'production' ? '/uno-gaming-platform/' : '/',
+  base: mode === 'production' ? '/rss-dupe/' : '/',
   resolve: {
     alias: {
       '@shared': path.resolve(__dirname, '../shared'),
