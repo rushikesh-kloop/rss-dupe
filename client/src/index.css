@@ -34,14 +34,14 @@ body {
   width: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(255,255,255,0.05);
+  background: rgba(255,255,255,0.03);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.12);
   border-radius: 3px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255,255,255,0.25);
+  background: rgba(255,255,255,0.2);
 }
 
 /* Glassmorphism utility */
@@ -58,8 +58,17 @@ body {
     -webkit-backdrop-filter: blur(30px);
     border: 1px solid rgba(255, 255, 255, 0.15);
   }
+  .glass-card {
+    background: rgba(10, 10, 30, 0.7);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+  }
   .text-glow {
     text-shadow: 0 0 20px currentColor, 0 0 40px currentColor;
+  }
+  .text-glow-strong {
+    text-shadow: 0 0 10px currentColor, 0 0 30px currentColor, 0 0 60px currentColor;
   }
   .card-shadow {
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255,255,255,0.05);
@@ -67,10 +76,198 @@ body {
   .card-shadow-hover {
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 0 0 20px rgba(255, 170, 0, 0.2);
   }
+  .card-playable-glow {
+    box-shadow: 0 0 15px rgba(255, 170, 0, 0.3), 0 0 30px rgba(255, 170, 0, 0.15), 0 4px 15px rgba(0, 0, 0, 0.3);
+  }
 }
 
 /* Selection */
 ::selection {
   background: rgba(255, 170, 0, 0.3);
   color: white;
+}
+
+/* Game table felt texture */
+.game-table {
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 45%, rgba(16, 100, 60, 0.25) 0%, transparent 70%),
+    radial-gradient(ellipse 120% 80% at 50% 50%, rgba(5, 40, 25, 0.4) 0%, transparent 60%),
+    linear-gradient(180deg, #050510 0%, #0a0a1a 100%);
+}
+
+/* Card dealing animation */
+@keyframes cardDealIn {
+  0% {
+    transform: translate(-50vw, -50vh) scale(0.3) rotate(-720deg);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(0, 0) scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes cardPlayToCenter {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15) rotate(5deg);
+  }
+  100% {
+    transform: scale(0.8) rotate(-2deg);
+    opacity: 0.5;
+  }
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33% { transform: translateY(-8px) rotate(1deg); }
+  66% { transform: translateY(-4px) rotate(-1deg); }
+}
+
+/* Glow pulse */
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,170,0,0.3); }
+  50% { box-shadow: 0 0 40px rgba(255,170,0,0.6); }
+}
+
+@keyframes glowPulseRed {
+  0%, 100% { box-shadow: 0 0 20px rgba(255,85,85,0.3); }
+  50% { box-shadow: 0 0 40px rgba(255,85,85,0.6); }
+}
+
+/* Slide up */
+@keyframes slideUp {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+/* Bounce in */
+@keyframes bounceIn {
+  0% { transform: scale(0.3); opacity: 0; }
+  50% { transform: scale(1.05); }
+  70% { transform: scale(0.9); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Shimmer effect */
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+
+/* Spin slow */
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* Particle float */
+@keyframes particleFloat {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-30px) translateX(10px) scale(1.2); opacity: 0.3; }
+  100% { transform: translateY(-60px) translateX(-5px) scale(0.8); opacity: 0; }
+}
+
+/* Color cycle for wild cards */
+@keyframes colorCycle {
+  0%, 100% { color: var(--uno-red); }
+  25% { color: var(--uno-yellow); }
+  50% { color: var(--uno-green); }
+  75% { color: var(--uno-blue); }
+}
+
+@keyframes borderColorCycle {
+  0%, 100% { border-color: var(--uno-red); }
+  25% { border-color: var(--uno-yellow); }
+  50% { border-color: var(--uno-green); }
+  75% { border-color: var(--uno-blue); }
+}
+
+/* Turn indicator pulse */
+@keyframes turnPulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.02); }
+}
+
+/* Timer bar countdown */
+@keyframes timerCountdown {
+  from { width: 100%; }
+  to { width: 0%; }
+}
+
+/* UNO text bounce */
+@keyframes unoBounce {
+  0%, 100% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.1) rotate(-3deg); }
+  50% { transform: scale(1.2) rotate(0deg); }
+  75% { transform: scale(1.1) rotate(3deg); }
+}
+
+/* Score count up */
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ripple effect */
+@keyframes ripple {
+  0% { transform: scale(0); opacity: 0.5; }
+  100% { transform: scale(4); opacity: 0; }
+}
+
+/* Custom utilities for game */
+.animate-float { animation: float 3s ease-in-out infinite; }
+.animate-float-slow { animation: floatSlow 5s ease-in-out infinite; }
+.animate-glow-pulse { animation: glowPulse 2s ease-in-out infinite; }
+.animate-glow-pulse-red { animation: glowPulseRed 2s ease-in-out infinite; }
+.animate-shimmer {
+  background-size: 200% 100%;
+  animation: shimmer 3s linear infinite;
+}
+.animate-spin-slow { animation: spinSlow 8s linear infinite; }
+.animate-turn-pulse { animation: turnPulse 2s ease-in-out infinite; }
+.animate-uno-bounce { animation: unoBounce 1s ease-in-out infinite; }
+.animate-color-cycle { animation: colorCycle 3s ease-in-out infinite; }
+
+/* Timer bar */
+.timer-bar {
+  animation: timerCountdown linear forwards;
+}
+
+/* Noise texture overlay for premium feel */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  opacity: 0.015;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* Smooth transitions for all interactive elements */
+button, a, input {
+  transition: all 0.2s ease;
+}
+
+/* Focus ring for accessibility */
+button:focus-visible, input:focus-visible {
+  outline: 2px solid rgba(255, 170, 0, 0.5);
+  outline-offset: 2px;
+}
+
+/* Mobile touch optimization */
+@media (hover: none) {
+  .touch-action-none {
+    touch-action: none;
+  }
 }

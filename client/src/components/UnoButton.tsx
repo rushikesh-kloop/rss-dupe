@@ -20,17 +20,25 @@ export default function UnoButton({ gameState }: UnoButtonProps) {
     <AnimatePresence>
       {showButton && (
         <motion.button
-          initial={{ scale: 0, rotate: -20 }}
+          initial={{ scale: 0, rotate: -30 }}
           animate={{ scale: 1, rotate: 0 }}
-          exit={{ scale: 0, rotate: 20 }}
-          whileHover={{ scale: 1.1 }}
-          whileTap={{ scale: 0.9 }}
+          exit={{ scale: 0, rotate: 30, opacity: 0 }}
+          transition={{ type: 'spring', stiffness: 400, damping: 15 }}
+          whileHover={{ scale: 1.12 }}
+          whileTap={{ scale: 0.85 }}
           onClick={handleUno}
-          className="fixed bottom-36 right-4 md:bottom-44 md:right-8 z-30 w-20 h-20 rounded-full bg-gradient-to-br from-uno-red to-uno-yellow text-white font-display font-bold text-xl shadow-xl shadow-uno-red/40 flex items-center justify-center"
+          className="fixed bottom-36 right-3 md:bottom-44 md:right-6 z-30 w-[72px] h-[72px] md:w-20 md:h-20 rounded-full bg-gradient-to-br from-uno-red via-red-500 to-uno-yellow text-white font-display font-bold text-lg md:text-xl shadow-xl shadow-uno-red/40 flex items-center justify-center border-2 border-white/20"
         >
+          {/* Pulsing ring */}
+          <motion.div
+            className="absolute inset-0 rounded-full border-2 border-uno-red/50"
+            animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0, 0.5] }}
+            transition={{ duration: 1.5, repeat: Infinity }}
+          />
           <motion.span
             animate={{ scale: [1, 1.15, 1] }}
-            transition={{ duration: 0.8, repeat: Infinity }}
+            transition={{ duration: 0.7, repeat: Infinity }}
+            className="relative z-10 drop-shadow-md"
           >
             UNO!
           </motion.span>
