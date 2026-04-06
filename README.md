@@ -1,6 +1,6 @@
 # UNO - Premium Gaming Platform
 
-🎮 **[Play Now - Live Demo](https://rushikesh-kloop.github.io/uno-gaming-platform/)**
+🎮 **[Play Now - Live Demo](https://rushikesh-kloop.github.io/rss-dupe/)**
 
 A fully functional, modern UNO gaming platform with real-time multiplayer, AI opponents, and stunning animations. **100% free, no paywalls, no subscriptions.**
 
