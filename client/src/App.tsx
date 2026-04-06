@@ -5,6 +5,7 @@ import { AnimatePresence } from 'framer-motion';
 import { socket, connectSocket } from './socket';
 import { useGameStore } from './store';
 import { soundManager } from './sounds';
+import type { Room, GameState } from '@shared/types';
 import HomePage from './pages/HomePage';
 import LobbyPage from './pages/LobbyPage';
 import GamePage from './pages/GamePage';
@@ -27,28 +28,28 @@ export default function App() {
       setIsConnected(false);
     });
 
-    socket.on('room_created', (room) => {
+    socket.on('room_created', (room: Room) => {
       setRoom(room);
     });
 
-    socket.on('room_joined', (room) => {
+    socket.on('room_joined', (room: Room) => {
       setRoom(room);
     });
 
-    socket.on('room_updated', (room) => {
+    socket.on('room_updated', (room: Room) => {
       setRoom(room);
     });
 
-    socket.on('game_started', (state) => {
+    socket.on('game_started', (state: GameState) => {
       setGameState(state);
       soundManager.yourTurn();
     });
 
-    socket.on('game_state_update', (state) => {
+    socket.on('game_state_update', (state: GameState) => {
       setGameState(state);
     });
 
-    socket.on('game_over', (data) => {
+    socket.on('game_over', (data: { winnerId: string }) => {
       const store = useGameStore.getState();
       if (data.winnerId === socket.id) {
         soundManager.win();
@@ -57,11 +58,11 @@ export default function App() {
       }
     });
 
-    socket.on('chat_message', (data) => {
+    socket.on('chat_message', (data: { playerId: string; name: string; message: string }) => {
       addChatMessage(data);
     });
 
-    socket.on('error', (message) => {
+    socket.on('error', (message: string) => {
       toast.error(message);
       soundManager.error();
     });
